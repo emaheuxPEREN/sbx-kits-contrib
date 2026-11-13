@@ -83,10 +83,22 @@ args:
     # claiming this number. Bumping glab is therefore a three-part edit — this
     # default and both digests in gitlab.dockerfile, together — with the
     # checksums from the release's checksums.txt.
-    default: "1.118.0"
+
+    # ref: <https://gitlab.com/gitlab-org/cli/-/releases>
+    default: "1.134.0"
     pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
     description: glab release to install
     buildArg: GLAB_VERSION
+  versionSha256Amd64Tgz:
+    default: "cf27589ab886285a89666d7e58dbd602ece1b54a0d98d99fad1b6b080aa4fa86"
+    pattern: '^[a-f0-9]{64}$'
+    description: glab checksum (linux amd64 tgz)
+    buildArg: GLAB_SHA256_AMD64_TGZ
+  versionSha256Arm64Tgz:
+    default: "6947614392e2046ea25578bbe1c34ed1b4bd0a63ba7ad20b9a3e5a0759b8b403"
+    pattern: '^[a-f0-9]{64}$'
+    description: glab checksum (linux arm64 tgz)
+    buildArg: GLAB_SHA256_ARM64_TGZ
 
 # The CLI the overlay puts on PATH, carrying the version it actually landed.
 # MIGRATION NOTE: this kit declared no provide at all while `glab` came from an
