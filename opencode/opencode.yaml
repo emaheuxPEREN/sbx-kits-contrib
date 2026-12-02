@@ -181,6 +181,9 @@ capabilities:
           - ports.ubuntu.com          # Ubuntu archive/security (arm64)
           - download.docker.com       # Docker's apt repo, pre-added by shell-docker
           - cli.github.com            # GitHub CLI apt repo, pre-added by the base
+          # needed for builtin secrets
+          - albert.api.etalab.gouv.fr
+          - llm.api.peren.fr
 
   # Seven provider services, every one of them `optional: true`. That is
   # deliberate and uniform: OpenCode is usable with a locally served model and
@@ -353,6 +356,44 @@ capabilities:
         proxyManaged: true
         inject:
           - {domain: api.x.ai, header: Authorization, format: Bearer %s}
+
+  # Not activated since OpenCode server checks TLS fingerprint, which is different between official client and sbx proxy
+  # TODO: use httpcloak with recorded TLS fingerprint preset to proxy requests nonetheless
+  #- type: com.docker.sandbox/credential@1
+  #  optional: true
+  #  description: OpenCode API access
+  #  config:
+  #    service: opencode
+  #    phase: runtime
+  #    apiKey:
+  #      name: OPENCODE_API_KEY
+  #      proxyManaged: true
+  #      inject:
+  #        - {domain: opencode.ai, header: Authorization, format: Bearer %s}
+
+  - type: com.docker.sandbox/credential@1
+    optional: true
+    description: Albert API access
+    config:
+      service: albert
+      phase: runtime
+      apiKey:
+        name: ALBERT_API_KEY
+        proxyManaged: true
+        inject:
+          - {domain: albert.api.etalab.gouv.fr, header: Authorization, format: Bearer %s}
+
+  - type: com.docker.sandbox/credential@1
+    optional: true
+    description: LLM PEReN API access
+    config:
+      service: llm-peren
+      phase: runtime
+      apiKey:
+        name: LLM_PEREN_API_KEY
+        proxyManaged: true
+        inject:
+          - {domain: llm.api.peren.fr, header: Authorization, format: Bearer %s}
 
   - type: com.docker.sandbox/lifecycle@1
     config:

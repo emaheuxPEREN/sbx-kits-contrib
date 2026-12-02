@@ -1,0 +1,47 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "{env:OPENCODE_MODEL}",
+  "experimental": {
+    "todo": true,
+    "subagent_depth": 1,
+    "image_generate": {
+      "model": "{env:OPENCODE_IMAGE_MODEL}"
+    }
+  },
+  "compaction": {
+    "auto": true,
+    "background": true
+  },
+  "providers": {
+    "albert": {
+      "name": "Albert (DINUM)",
+      "env": [
+        "ALBERT_API_KEY"
+      ],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://albert.api.etalab.gouv.fr/v1"
+      },
+      "models": {
+        "openweight-code": {
+          "name": "OpenWeight code (free)"
+        }
+      }
+    },
+    "peren": {
+      "name": "PEReN",
+      "env": [
+        "LLM_PEREN_API_KEY"
+      ],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://llm.api.peren.fr/v1"
+      },
+      "models": {
+        "llm-peren": {
+          "name": "LLM PEReN (local)"
+        }
+      }
+    }
+  }
+}
